@@ -28,6 +28,11 @@ const pressStart2P = Press_Start_2P({
 export const metadata: Metadata = {
   title: 'ZEKKO — The Competitive Debugging Universe',
   description: 'Debug. Duel. Dominate. Midnight Plum × Electric Coral competitive debugging universe.',
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
 };
 
 export default function RootLayout({

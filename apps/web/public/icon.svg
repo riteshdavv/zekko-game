@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="zekko-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#24182B" />
+      <stop offset="100%" stop-color="#151019" />
+    </linearGradient>
+    <linearGradient id="zekko-coral" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8A86" />
+      <stop offset="100%" stop-color="#FF5450" />
+    </linearGradient>
+  </defs>
+
+  <!-- Midnight Plum base -->
+  <rect width="64" height="64" rx="14" fill="url(#zekko-bg)" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#413044" stroke-width="2" />
+
+  <!-- Geometric Z / Interceptor wing mark -->
+  <path
+    d="M16 17H48L27 40H48V47H16L37 24H16V17Z"
+    fill="url(#zekko-coral)"
+  />
+
+  <!-- Warm Sand thruster / target accent -->
+  <circle cx="48" cy="17" r="3.5" fill="#E7CBA8" />
+</svg>
