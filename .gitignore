@@ -1,0 +1,11 @@
+node_modules/
+.next/
+dist/
+build/
+.env
+.env.local
+*.tsbuildinfo
+.DS_Store
+/tmp/zekko-sandbox-*
+apps/web/public/monaco/
+

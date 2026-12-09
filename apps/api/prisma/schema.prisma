@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String
+  rating       Int      @default(1000)
+  rank         String   @default("CADET")
+  xp           Int      @default(0)
+  level        Int      @default(1)
+  wins         Int      @default(0)
+  losses       Int      @default(0)
+  reputation   Int      @default(0)
+  shipModel    String   @default("interceptor-mk1")
+  engineTrail  String   @default("cyan-ion")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  campaignProgress     CampaignProgress[]
+  matchesAsP1          Match[]               @relation("Player1Matches")
+  matchesAsP2          Match[]               @relation("Player2Matches")
+  communityIssues      CommunityIssue[]
+  communitySubmissions CommunitySubmission[]
+  tournamentsJoined    TournamentParticipant[]
+}
+
+model CampaignProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  challengeId String
+  completed   Boolean  @default(false)
+  bestTimeMs  Int?
+  attempts    Int      @default(0)
+  completedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, challengeId])
+}
+
+model Match {
+  id          String   @id @default(cuid())
+  challengeId String
+  queueMode   String   @default("CLASSIC_DUEL")
+  status      String   @default("ACTIVE")
+  player1Id   String
+  player2Id   String
+  winnerId    String?
+  p1RatingOld Int
+  p1RatingNew Int?
+  p2RatingOld Int
+  p2RatingNew Int?
+  durationMs  Int?
+  replayJson  String?
+  startedAt   DateTime @default(now())
+  endedAt     DateTime?
+
+  player1 User @relation("Player1Matches", fields: [player1Id], references: [id])
+  player2 User @relation("Player2Matches", fields: [player2Id], references: [id])
+}
+
+model CommunityIssue {
+  id              String   @id @default(cuid())
+  authorId        String
+  title           String
+  description     String
+  difficulty      String   @default("INTERMEDIATE")
+  language        String   @default("typescript")
+  visibility      String   @default("PRIVATE")
+  inviteCode      String?  @unique
+  challengeType   String   @default("COMMUNITY_FIX")
+  status          String   @default("OPEN")
+  reproduced      Boolean  @default(false)
+  filesJson       String
+  publicTestsJson String
+  hiddenTestsJson String?
+  attempts        Int      @default(0)
+  xpReward        Int      @default(180)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  author      User                  @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  submissions CommunitySubmission[]
+}
+
+model CommunitySubmission {
+  id           String   @id @default(cuid())
+  issueId      String
+  solverId     String
+  filesJson    String
+  allPassed    Boolean  @default(false)
+  publicPassed Int      @default(0)
+  publicTotal  Int      @default(0)
+  hiddenPassed Int      @default(0)
+  hiddenTotal  Int      @default(0)
+  status       String   @default("PENDING")
+  authorNote   String?
+  createdAt    DateTime @default(now())
+
+  issue  CommunityIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  solver User           @relation(fields: [solverId], references: [id], onDelete: Cascade)
+}
+
+model Season {
+  id        String   @id @default(cuid())
+  name      String
+  number    Int      @unique
+  active    Boolean  @default(true)
+  startsAt  DateTime @default(now())
+  endsAt    DateTime
+}
+
+model Tournament {
+  id         String   @id @default(cuid())
+  title      String
+  difficulty String   @default("INTERMEDIATE")
+  language   String   @default("typescript")
+  maxPlayers Int      @default(16)
+  status     String   @default("OPEN")
+  startsAt   DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  participants TournamentParticipant[]
+}
+
+model TournamentParticipant {
+  id           String   @id @default(cuid())
+  tournamentId String
+  userId       String
+  score        Int      @default(0)
+  joinedAt     DateTime @default(now())
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tournamentId, userId])
+}

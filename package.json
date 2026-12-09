@@ -1,0 +1,28 @@
+{
+  "name": "zekko",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=@zekko/api\" \"npm run dev --workspace=@zekko/worker\" \"npm run dev --workspace=@zekko/web\"",
+    "dev:web": "npm run dev --workspace=@zekko/web",
+    "dev:api": "npm run dev --workspace=@zekko/api",
+    "dev:worker": "npm run dev --workspace=@zekko/worker",
+    "build": "npm run build --workspace=@zekko/shared && npm run build --workspace=@zekko/challenges && npm run build --workspace=@zekko/api && npm run build --workspace=@zekko/worker && npm run build --workspace=@zekko/web",
+    "db:push": "npm run db:push --workspace=@zekko/api",
+    "db:seed": "npm run db:seed --workspace=@zekko/api"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "three": "^0.187.0"
+  }
+}
