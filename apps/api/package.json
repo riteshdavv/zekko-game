@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "nest start --watch",
-    "build": "prisma generate && nest build",
+    "build": "npm --prefix ../.. run build --workspace=@zekko/challenges && prisma generate && nest build",
     "start": "node dist/main.js",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",

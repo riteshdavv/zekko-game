@@ -12,7 +12,7 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "npm --prefix ../.. run build --workspace=@zekko/shared && tsc -p tsconfig.json"
   },
   "dependencies": {
     "@zekko/shared": "*"
